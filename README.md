@@ -4,6 +4,11 @@ Sistema web de justificativas de ponto, com organização por setor, conferênci
 
 Esta publicação contém código e exemplos de configuração. Dados de colaboradores, contas reais, senhas, bancos, backups, certificados da instalação e endereços internos não fazem parte do repositório. O histórico Git começa nesta publicação.
 
+## Manuais de utilização
+
+- [Manual do usuário](docs/MANUAL_USUARIO.md): acesso, cadastro pelo setor, consulta, relatórios e senha.
+- [Manual do administrador](docs/MANUAL_ADMINISTRADOR.md): gestão de contas, conferência, correções, cancelamento e acompanhamento.
+
 ## Funcionalidades
 
 - Justificativas com data, setor, colaborador, responsável, observação e múltiplos motivos.
