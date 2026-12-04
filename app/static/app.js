@@ -51,12 +51,11 @@ function queryParams(){
   if(status==='all')params.set('include_cancelled','1');else if(status)params.set('status',status);
   return params;
 }
-function showLogin(){state.user=null;state.accessToken='';state.record=null;state.users=[];state.options={sectors:[],reasons:[],employees:[],supervisors:[]};state.userEdit=null;++state.load;++state.badgeLoad;viewController?.abort();document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());for(const id of ['records-body','users-body','print-area','record-source','record-history','employee-options','supervisor-options'])$(id).innerHTML='';for(const id of ['record-form','password-form','user-form','cancel-form'])$(id).reset();for(const id of ['filter-query','filter-sector','filter-reason','filter-from','filter-to','filter-status'])$(id).value='';$('shell').hidden=true;$('login-view').hidden=false;$('initial-loading').hidden=true;$('login-password').value='';$('login-username').focus();}
+function showLogin(){state.user=null;state.accessToken='';state.record=null;state.users=[];state.options={sectors:[],reasons:[],employees:[],supervisors:[]};state.userEdit=null;++state.load;++state.badgeLoad;viewController?.abort();document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());for(const id of ['records-body','users-body','print-area','record-source','record-history','employee-options','supervisor-options'])$(id).innerHTML='';for(const id of ['record-form','user-form','cancel-form'])$(id).reset();for(const id of ['filter-query','filter-sector','filter-reason','filter-from','filter-to','filter-status'])$(id).value='';$('shell').hidden=true;$('login-view').hidden=false;$('initial-loading').hidden=true;$('login-password').value='';$('login-username').focus();}
 function userInfo(){
   $('user-label').textContent=state.user.role==='editor'&&state.user.display_name!==state.user.sector_name?state.user.display_name+' · '+state.user.sector_name:state.user.display_name;
   $('user-avatar').textContent=state.user.display_name.split(/\s+/).map(word=>word[0]).slice(0,2).join('').toUpperCase();
   $('users-nav').hidden=state.user.role!=='admin';
-  $('password-open').hidden=false;
 }
 async function ready(){
   $('login-view').hidden=true;$('shell').hidden=false;$('initial-loading').hidden=true;userInfo();
@@ -204,7 +203,6 @@ async function openRecord(id=null){
   }catch(error){toast(error.message,true);}
 }
 function requiredFields(){const status=$('record-status').value;const complete=['registered','reviewed'].includes(status);for(const id of ['record-date','record-employee','record-supervisor'])$(id).required=complete;$('review-note-field').hidden=!canEdit()||(!state.record&&status!=='reviewed');$('record-review-note').required=false;$('save-record').textContent=canEdit()&&state.record&&isPending(state.record.status)&&status==='reviewed'?'Confirmar conferência':'Salvar justificativa';}
-function openPassword(){$('password-form').reset();errorAt('password-error','');$('password-close').hidden=false;$('password-intro').textContent='Use de 12 a 128 caracteres na nova senha.';$('password-dialog').showModal();}
 function updateSuggestions(item){
   for(const [field,target] of [['employee_name','employees'],['supervisor','supervisors']]){
     const value=item[field];if(!value||state.options[target].includes(value))continue;
@@ -217,7 +215,7 @@ function renderUsers(){
 }
 function openUser(id=null){
   const user=state.users.find(item=>item.id===id);state.userEdit=user||null;$('user-form').reset();errorAt('user-error','');
-  $('user-dialog-title').textContent=user?'Editar acesso':'Novo usuário';$('user-name').value=user?.display_name||'';$('user-name').disabled=!!user;$('user-username').value=user?.username||'';$('user-username').disabled=!!user;$('user-role').value=user?(user.role==='editor'?(user.sector_id?'sector:'+user.sector_id:''):user.role):'';$('user-active').checked=user?user.active:true;$('user-active').disabled=!user;$('user-password').required=!user;$('user-password-hint').textContent=user?'Deixe em branco para manter a senha. Nova senha de 12 a 128 caracteres.':'De 12 a 128 caracteres.';$('user-dialog').showModal();
+  $('user-dialog-title').textContent=user?'Editar acesso':'Novo usuário';$('user-name').value=user?.display_name||'';$('user-name').disabled=!!user;$('user-username').value=user?.username||'';$('user-username').disabled=!!user;$('user-role').value=user?(user.role==='editor'?(user.sector_id?'sector:'+user.sector_id:''):user.role):'';$('user-active').checked=user?user.active:true;$('user-active').disabled=!user;$('user-password').required=!user;$('user-password-hint').textContent=user?'Deixe em branco para manter a senha. Nova senha de 6 a 128 caracteres.':'De 6 a 128 caracteres.';$('user-dialog').showModal();
 }
 async function reportPrint(){
   const button=$('print-records');button.disabled=true;
@@ -254,8 +252,6 @@ function bind(){
   document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.close).close()));
   $('login-form').addEventListener('submit',async event=>{event.preventDefault();const button=event.submitter;button.disabled=true;errorAt('login-error','');try{const data=await api('api/login',{method:'POST',body:JSON.stringify({username:$('login-username').value,password:$('login-password').value})});state.user=data.user;state.csrf=data.csrf;state.accessToken=data.access_token;sessionIdleMilliseconds=(data.idle_timeout_seconds||1800)*1000;noteActivity();$('login-password').value='';await ready();}catch(error){errorAt('login-error',error.message);}finally{button.disabled=false;}});
   $('logout').addEventListener('click',async()=>{try{const result=await api('api/logout',{method:'POST'});state.csrf=result.csrf;}catch{toast('A sessão local foi encerrada. A conexão com o servidor está indisponível.',true);}finally{showLogin();}});
-  $('password-open').addEventListener('click',()=>openPassword());
-  $('password-form').addEventListener('submit',async event=>{event.preventDefault();errorAt('password-error','');if($('new-password').value!==$('confirm-password').value){errorAt('password-error','As novas senhas não coincidem.');return;}const button=event.submitter;button.disabled=true;try{await api('api/password',{method:'POST',body:JSON.stringify({current_password:$('current-password').value,new_password:$('new-password').value})});$('password-dialog').close();toast('Senha alterada.');await ready();}catch(error){errorAt('password-error',error.message);}finally{button.disabled=false;}});
   let debounce;const filterChanged=event=>{clearTimeout(debounce);state.page=1;++state.load;viewController?.abort();if(event.isComposing)return;debounce=setTimeout(()=>refreshData().catch(error=>toast(error.message,true)),event.currentTarget.id==='filter-query'?650:0);};
   for(const id of ['filter-query','filter-sector','filter-reason','filter-from','filter-to','filter-status'])$(id).addEventListener(id==='filter-query'?'input':'change',filterChanged);
   $('filter-query').addEventListener('compositionend',filterChanged);

@@ -404,36 +404,6 @@ def create_app():
         session['csrf'] = secrets.token_urlsafe(32)
         return reply({'ok':True,'csrf':session['csrf']})
 
-    @app.post('/api/password')
-    @roles()
-    def password():
-        data = body()
-        current=password_input(data.get('current_password'),'Senha atual')
-        new_password=password_input(data.get('new_password'),'Nova senha',new=True,username=g.user['username'])
-        if new_password == current:
-            fail('Escolha uma senha diferente da atual.')
-        rejected=False
-        locked=False
-        with connect() as connection:
-            now,throttle=throttle_state(connection,g.user['username'],g.client_ip)
-            locked=any(item['locked'] and item['locked']>now for item in throttle)
-            user = one(connection.execute('SELECT * FROM dbo.Users WITH (UPDLOCK) WHERE id=?',g.user['id']))
-            if locked:
-                audit(connection,'password_change_locked',outcome='blocked')
-            elif not verify_password(user['password_hash'],current)[0]:
-                throttle_failure(connection,now,throttle)
-                audit(connection,'password_change_failure',outcome='failure')
-                rejected=True
-            else:
-                throttle_success(connection,now,throttle)
-                connection.execute('UPDATE dbo.Users SET password_hash=?,must_change=0,session_version=session_version+1 WHERE id=?',hash_password(new_password),g.user['id'])
-                connection.execute('UPDATE dbo.AccessSessions SET session_version=? WHERE token_hash=?',user['session_version']+1,g.access_hash)
-                connection.execute('DELETE dbo.AccessSessions WHERE user_id=? AND token_hash<>?',g.user['id'],g.access_hash)
-                audit(connection,'password_change',after={'user_id':g.user['id']})
-        if locked: fail('Muitas tentativas. Aguarde 15 minutos para tentar novamente.',429)
-        if rejected: fail('Senha atual incorreta.')
-        return reply({'ok':True})
-
     @app.get('/api/options')
     @roles()
     def options():

@@ -33,7 +33,6 @@ Ao reabrir ou recarregar a página, entre novamente. A sessão encerra após **3
 - **Visão geral:** apresenta totais e gráficos conforme os filtros e seu acesso.
 - **Justificativas:** permite consultar os registros e, para editores, cadastrar novas ocorrências.
 - **Conferência:** mostra registros aguardando análise do administrador. O número ao lado do menu corresponde às pendências dentro do seu acesso, sem aplicar os filtros da lista.
-- **Alterar senha:** altera a senha da própria conta.
 - **Sair:** encerra o acesso. Use este botão ao terminar, especialmente em computadores compartilhados.
 
 ## 3. Cadastrar uma justificativa
@@ -105,20 +104,9 @@ Para buscar informações mais recentes, clique em **Atualizar**. Se a lista fic
 
 A exportação e a impressão consideram todos os resultados dos filtros, inclusive outras páginas, respeitando o acesso da conta. Confira o período e o setor antes de compartilhar. Se o Excel abrir os dados em uma única coluna, importe o CSV usando **ponto e vírgula** como separador e **UTF-8** como codificação.
 
-## 7. Alterar a própria senha
+## 7. Acesso e suporte
 
-<!-- visual-guide: ## 7. Alterar a própria senha -->
-
-![Guia visual: Alterar a própria senha](imagens/manual/06-senha.png)
-
-<!-- /visual-guide -->
-
-1. Clique em **Alterar senha**, no topo da tela.
-2. Informe a **Senha atual**.
-3. Digite uma **Nova senha** de **12 a 128 caracteres**, diferente da atual e sem combinações previsíveis.
-4. Repita em **Confirme a nova senha** e clique em **Salvar nova senha**.
-
-A alteração encerra outras sessões da mesma conta e mantém a sessão atual. Não é obrigatório trocar a senha no primeiro login. Se esquecer a senha, procure o administrador; não existe recuperação automática por e-mail na tela de acesso.
+As senhas de acesso têm mínimo de **6 caracteres**. Se esquecer a senha ou precisar de uma nova credencial, procure o administrador do sistema. A conta de usuário não possui opção para modificar a própria senha.
 
 Após cinco tentativas incorretas na conta, o acesso pode ficar bloqueado por quinze minutos. Aguarde o prazo e confira a credencial antes de tentar novamente. Muitas falhas na mesma máquina/rede também podem provocar bloqueio.
 

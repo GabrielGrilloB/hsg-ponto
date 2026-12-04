@@ -13,13 +13,13 @@ from argon2 import PasswordHasher, Type, extract_parameters
 from argon2.exceptions import VerificationError, InvalidHashError
 from werkzeug.security import check_password_hash
 
-MIN_PASSWORD_LENGTH = 12
+MIN_PASSWORD_LENGTH = 6
 MAX_PASSWORD_LENGTH = 128
 HASHER = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=2, hash_len=32, salt_len=16, type=Type.ID)
 DUMMY_HASH = HASHER.hash('Verificação interna de tempo; não é uma credencial de acesso.')
 SERVER_MACHINE = socket.gethostname()[:150]
 CONTROL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
-COMMON_PASSWORDS = {'123456789012','1234567890123456','password1234','password12345','senhasenha12','administrador','administrador123','qwertyuiop123','hospital1234','sangennaro123','bancodehoras'}
+COMMON_PASSWORDS = {'123456','654321','qwerty','12345678','senha123','123456789012','1234567890123456','password1234','password12345','senhasenha12','administrador','administrador123','qwertyuiop123','hospital1234','sangennaro123','bancodehoras'}
 
 
 def password_problem(value, username=''):

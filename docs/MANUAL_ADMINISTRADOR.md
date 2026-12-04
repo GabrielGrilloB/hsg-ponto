@@ -20,9 +20,8 @@ Entre pelo endereço HTTPS fornecido pela TI com uma conta de **Administrador**.
 | Exportar e imprimir | Todos os setores | Próprio setor | Todos os setores |
 | Consultar origem e histórico no detalhe | Sim, quando disponíveis | Não | Não |
 | Gerenciar contas e redefinir senhas de terceiros | Sim | Não | Não |
-| Alterar a própria senha | Sim | Sim | Sim |
 
-O uso geral de filtros, relatórios, acesso e troca da própria senha está no [Manual do usuário](MANUAL_USUARIO.md). A administração pela tela não exige acesso ao banco ou ao servidor.
+O uso geral de filtros, relatórios e acesso está no [Manual do usuário](MANUAL_USUARIO.md). A administração pela tela não exige acesso ao banco ou ao servidor.
 
 ## 2. Criar e ajustar acessos
 
@@ -43,8 +42,8 @@ O uso geral de filtros, relatórios, acesso e troca da própria senha está no [
 1. Abra **Usuários** e clique em **Novo usuário**.
 2. Preencha **Nome** e **Usuário**. O login aceita letras, números, ponto, hífen e sublinhado, sem espaços.
 3. Em **Perfil / setor**, escolha **Administrador**, **Leitor — todos os setores** ou um setor no grupo **Editores por setor**.
-4. Informe a senha inicial, com **12 a 128 caracteres**, e clique em **Salvar acesso**. A nova conta fica ativa.
-5. Entregue a credencial ao responsável por um canal autorizado. A pessoa pode alterar a própria senha após entrar, sem exigência de troca no primeiro login.
+4. Informe a senha inicial, com **6 a 128 caracteres**, e clique em **Salvar acesso**. A nova conta fica ativa.
+5. Entregue a credencial ao responsável por um canal autorizado. A definição e a redefinição de senha são realizadas somente pelo administrador.
 
 Escolher um setor cria um editor restrito àquele setor. O perfil **Leitor — todos os setores** é o indicado para a Diretoria quando ela precisa acompanhar todos os setores sem alterar justificativas. Use Administrador somente para quem exercer a gestão.
 
@@ -146,15 +145,9 @@ Confira busca, setor, motivo, período e situação antes de gerar um relatório
 
 O histórico apresentado no detalhe é o das justificativas. A interface não possui uma tela geral de auditoria de login e segurança; solicite essa consulta à TI quando necessário.
 
-## 7. Senha, sessão e encerramento
+## 7. Sessão e encerramento
 
-<!-- visual-guide: ## 7. Senha, sessão e encerramento -->
-
-![Guia visual: Alterar a própria senha](imagens/manual/06-senha.png)
-
-<!-- /visual-guide -->
-
-Para trocar sua senha, use **Alterar senha**, informe a atual e confirme uma nova senha de 12 a 128 caracteres. A troca encerra outras sessões da conta e mantém a sessão atual.
+As senhas são definidas e redefinidas pelo administrador em **Usuários > Editar acesso**, com mínimo de **6 caracteres**. Não existe formulário de troca de senha pelo próprio usuário.
 
 O acesso pode ser bloqueado por quinze minutos após cinco falhas por conta ou excesso de falhas por IP. A sessão encerra após trinta minutos sem interação e tem limite de oito horas. Recarregar ou reabrir a página exige novo login. Salve o trabalho e use **Sair** ao encerrar o atendimento.
 

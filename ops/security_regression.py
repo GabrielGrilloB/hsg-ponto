@@ -14,7 +14,7 @@ pyodbc.pooling=False  # Testes com EXECUTE AS não reutilizam conexões imperson
 from werkzeug.security import generate_password_hash
 
 ROOT=Path(r'C:\HSGPonto')
-STAGE=ROOT/'updates/security/app'
+STAGE=Path(os.environ.get('HSG_TEST_APP_DIR',ROOT/'updates/security/app'))
 if not STAGE.is_dir(): STAGE=ROOT/'app'
 sys.path.insert(0,str(STAGE))
 from secret_store import write_secrets
@@ -171,22 +171,26 @@ def main():
             encoded=connection.execute('SELECT password_hash FROM dbo.Users WHERE id=?',ids['qa-legacy']).fetchone()[0]
             check(encoded.startswith('$argon2id$') and verify_password(encoded,legacy_password)[0],'Scrypt migra para Argon2id após autenticação correta')
         check(hash_password(password)!=hash_password(password),'Salt aleatório individual por hash')
-        user_payload={'username':'qa-new-reader','display_name':'Leitor novo','role':'reader','password':'Curta6!'}
-        check(call(admin,'/api/users','POST',user_payload,ah).status_code==400,'Senha nova com menos de 12 caracteres recusada')
+        user_payload={'username':'qa-new-reader','display_name':'Leitor novo','role':'reader','password':'Ab9!x'}
+        check(call(admin,'/api/users','POST',user_payload,ah).status_code==400,'Senha nova com cinco caracteres recusada')
         check(password_problem('123456789012') is not None,'Senha comum é recusada')
-        new_user=call(admin,'/api/users','POST',dict(user_payload,password=password,sector_id=beta),ah)
-        check(new_user.status_code==201,'Administrador cria leitor com senha forte')
+        new_user=call(admin,'/api/users','POST',dict(user_payload,password='Ab9!xY',sector_id=beta),ah)
+        check(new_user.status_code==201,'Administrador cria leitor com senha de seis caracteres')
         with connect() as connection:
             check(connection.execute('SELECT sector_id FROM dbo.Users WHERE id=?',new_user.json['id']).fetchone()[0] is None,'Leitor permanece global sem setor')
+        check(login('qa-new-reader','Ab9!xY')[1].status_code==200,'Senha de seis caracteres autentica a nova conta')
         second_reader,second_login=login('qa-reader')
-        changed_password='FraseNovaSegura2026!'
-        changed=call(reader,'/api/password','POST',{'current_password':password,'new_password':changed_password},rh)
-        check(changed.status_code==200,'Leitor altera a própria senha, sem poder alterar outros usuários')
-        check(call(reader,'/api/records',headers=rh).status_code==200,'Sessão atual preservada após troca da própria senha')
-        check(call(second_reader,'/api/records',headers=authorized(second_login)).status_code==401,'Outras sessões revogadas após troca de senha')
-        check(login('qa-reader',password)[1].status_code==401 and login('qa-reader',changed_password)[1].status_code==200,'Senha antiga deixa de funcionar e senha nova autentica')
-        check(call(admin,'/api/users/'+str(ids['qa-reader']),'PUT',{'role':'reader','active':True,'password':'ResetAdministrativo2026!'},ah).status_code==200,'Reset administrativo de outra conta preservado')
+        changed_password='Cd8@zW'
+        for client,headers,profile in ((reader,rh,'Leitor'),(editor,eh,'Editor'),(admin,ah,'Administrador')):
+            check(call(client,'/api/password','POST',{'current_password':password,'new_password':changed_password},headers).status_code==404,profile+' não acessa a rota removida de troca de senha')
+        check(call(reader,'/api/records',headers=rh).status_code==200,'Tentativa na rota removida preserva a sessão e a senha')
+        check(call(reader,'/api/users/'+str(ids['qa-reader']),'PUT',{'role':'reader','active':True,'password':changed_password},rh).status_code==403,'Leitor não redefine a própria senha pela API administrativa')
+        check(call(editor,'/api/users/'+str(ids['qa-editor']),'PUT',{'role':'editor','active':True,'sector_id':alpha,'password':changed_password},eh).status_code==403,'Editor não redefine a própria senha pela API administrativa')
+        check(call(admin,'/api/users/'+str(ids['qa-reader']),'PUT',{'role':'reader','active':True,'password':'Ab9!x'},ah).status_code==400,'Reset administrativo recusa senha com cinco caracteres')
+        check(call(admin,'/api/users/'+str(ids['qa-reader']),'PUT',{'role':'reader','active':True,'password':changed_password},ah).status_code==200,'Somente administrador redefine senha, aceitando seis caracteres')
         check(call(reader,'/api/records',headers=rh).status_code==401,'Reset administrativo revoga a sessão antiga')
+        check(call(second_reader,'/api/records',headers=authorized(second_login)).status_code==401,'Reset administrativo revoga outras sessões da conta')
+        check(login('qa-reader',password)[1].status_code==401 and login('qa-reader',changed_password)[1].status_code==200,'Após reset somente a nova senha definida pelo administrador autentica')
 
         idle,idle_login=login('qa-idle')
         ih=authorized(idle_login)
@@ -228,7 +232,8 @@ def main():
         with connect() as connection:
             audit=rows(connection.execute('SELECT action,username,client_machine,server_machine,outcome,created_at,before_json,after_json FROM dbo.Audit'))
             actions={item['action'] for item in audit}
-            check({'login_success','login_failure','login_locked','logout','password_change','password_hash_migrated','create','update','cancel','user_update','permission_denied'}.issubset(actions),'Eventos de segurança e alterações ficam auditados')
+            check({'login_success','login_failure','login_locked','logout','password_hash_migrated','create','update','cancel','user_create','user_update','permission_denied'}.issubset(actions),'Eventos de segurança e alterações ficam auditados')
+            check(any(item['action']=='user_update' and json.loads(item['after_json'] or '{}').get('password_reset') is True for item in audit),'Redefinição administrativa de senha fica auditada sem expor a credencial')
             check(all(item['client_machine'] and item['server_machine'] and item['created_at'] for item in audit),'Auditoria contém máquina/IP e horário')
             text=dump(audit)
             check(all(secret not in text for secret in (password,legacy_password,changed_password,'ResetAdministrativo2026!')) and '$argon2' not in text,'Auditoria não contém senha ou hash')

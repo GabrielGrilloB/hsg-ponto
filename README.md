@@ -6,7 +6,7 @@ Esta publicação contém código e exemplos de configuração. Dados de colabor
 
 ## Manuais de utilização
 
-- [Manual do usuário](docs/MANUAL_USUARIO.md): acesso, cadastro pelo setor, consulta, relatórios e senha.
+- [Manual do usuário](docs/MANUAL_USUARIO.md): acesso, cadastro pelo setor, consulta, relatórios e suporte.
 - [Manual do administrador](docs/MANUAL_ADMINISTRADOR.md): gestão de contas, conferência, correções, cancelamento e acompanhamento.
 
 - Guias ilustrados em PDF: [Usuário](docs/manuais/Manual-Usuario-Ilustrado.pdf) e [Administrador](docs/manuais/Manual-Administrador-Ilustrado.pdf), com telas e marcações numeradas.
@@ -21,11 +21,11 @@ Esta publicação contém código e exemplos de configuração. Dados de colabor
 - Técnico/editor limitado ao próprio setor, com cadastro e consulta; sem edição após salvar.
 - Leitor com consulta global, exportação e impressão, sem alteração de justificativas.
 - Data e setor definidos automaticamente para o editor.
-- Alteração da própria senha com confirmação da atual; reset de outras contas exclusivo do administrador.
+- Definição e redefinição de senhas somente pelo administrador, com mínimo de 6 caracteres.
 
 ## Segurança
 
-Argon2id com salt individual e migração dos hashes scrypt após login correto; senhas novas de 12 a 128 caracteres; bloqueio por conta/IP; expiração por inatividade e limite absoluto de sessão; autorização no servidor; SQL parametrizado; proteção CSRF e XSS; auditoria; HTTPS; cofre DPAPI; serviço sem privilégios administrativos e backups autenticados com AES-256-GCM.
+Argon2id com salt individual e migração dos hashes scrypt após login correto; senhas novas de 6 a 128 caracteres; bloqueio por conta/IP; expiração por inatividade e limite absoluto de sessão; autorização no servidor; SQL parametrizado; proteção CSRF e XSS; auditoria; HTTPS; cofre DPAPI; serviço sem privilégios administrativos e backups autenticados com AES-256-GCM.
 
 Consulte [a documentação de segurança](docs/SEGURANCA.md) para limites e procedimentos.
 

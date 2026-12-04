@@ -10,6 +10,7 @@ const inputIds=['record-date','record-sector','record-employee','record-supervis
 const document = {getElementById:element, hidden:false, addEventListener(){}, querySelector(){return null;}, querySelectorAll(selector){if(selector==='#record-form input,#record-form select,#record-form textarea')return inputIds.map(element);return [];}};
 const context = vm.createContext({document,window:{addEventListener(){}},location:{hash:''},history:{replaceState(){}},performance:{now:()=>10},Date,Intl,URLSearchParams,AbortController,setTimeout:()=>1,clearTimeout(){},setInterval(){},console});
 const filename = process.argv[2];
+const template = fs.readFileSync(require('node:path').resolve(require('node:path').dirname(filename),'../templates/index.html'),'utf8');
 vm.runInContext(fs.readFileSync(filename,'utf8').replace(/\nstart\(\);\s*$/,'\n'),context);
 const run = code => vm.runInContext(code,context);
 let checks=0;
@@ -21,7 +22,9 @@ function check(condition,label){assert.ok(condition,label);checks++;}
   check(element('filter-sector').innerHTML.includes('Todos os setores')&&!element('filter-sector').disabled,'Filtro global do leitor habilitado');
   check(element('user-role').innerHTML.includes('value="reader"'),'Perfil leitor disponível ao administrador');
   run('userInfo()');
-  check(element('users-nav').hidden&&!element('password-open').hidden,'Leitor altera a própria senha sem administrar usuários');
+  check(element('users-nav').hidden&&!template.includes('id="password-open"')&&!template.includes('id="password-dialog"'),'Leitor sem administração de usuários ou troca de senha');
+  check(/<input id="user-password"[^>]*minlength="6"/.test(template),'Senha administrativa exige no mínimo seis caracteres no formulário');
+  check(!fs.readFileSync(filename,'utf8').includes('api/password'),'Interface não chama a rota removida de troca de senha');
   await run("setView('records')");
   check(element('new-record').hidden&&element('page-subtitle').textContent.includes('todos os setores'),'Listagem do leitor sem cadastro');
   await run("setView('users')");

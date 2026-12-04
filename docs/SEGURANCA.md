@@ -2,7 +2,7 @@
 
 ## Autenticação e senhas
 
-- Novas senhas têm 12 a 128 caracteres; senhas previsíveis e controles inválidos são recusados.
+- Novas senhas têm 6 a 128 caracteres; senhas previsíveis e controles inválidos são recusados.
 - Argon2id: 64 MiB, três iterações, paralelismo dois e salt aleatório de 16 bytes.
 - Hashes scrypt legados são verificados e migrados após um login correto, sem armazenar a senha em texto claro.
 - Cinco falhas por conta ou trinta por IP bloqueiam por quinze minutos.
@@ -11,7 +11,7 @@
 
 ## Permissões e entradas
 
-O servidor verifica cada ação sensível. Administradores gerenciam todos os setores; editores acessam o próprio setor e não editam registros após salvar; leitores consultam todos os setores sem alterar justificativas. A mudança da própria senha está disponível aos três perfis.
+O servidor verifica cada ação sensível. Administradores gerenciam todos os setores; editores acessam o próprio setor e não editam registros após salvar; leitores consultam todos os setores sem alterar justificativas. Senhas são definidas e redefinidas somente pelo administrador, na gestão de usuários.
 
 Queries usam parâmetros para valores. Textos exibidos são escapados; mutações verificam CSRF e origem. JSON tem limite de 128 KiB. Não existe upload HTTP de planilhas. A importação administrativa offline limita o XLSX a 20 MiB, o total descompactado a 64 MiB e rejeita macros e caminhos inválidos.
 
