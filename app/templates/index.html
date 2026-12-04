@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123440">
+  <title>HSG Ponto | Justificativas</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static',filename='favicon.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css',v='20261203-security') }}">
+  <script defer src="{{ url_for('static',filename='app.js',v='20261203-security') }}"></script>
+</head>
+<body>
+  <div id="initial-loading" class="initial-loading">Carregando HSG Ponto…</div>
+  <section id="login-view" class="login-view" hidden>
+    <div class="login-story">
+      <div class="brand hospital-brand"><img class="hospital-logo" src="{{ url_for('static',filename='hospital-logo-white.png') }}" alt="Hospital San Gennaro"><span class="brand-product">HSG Ponto</span></div>
+      <div><p class="eyebrow">HOSPITAL SAN GENNARO</p><h1>O cuidado com a equipe<br>também faz parte da rotina.</h1><p>Justificativas de ponto organizadas em um só lugar, para todos os setores.</p></div>
+      <span class="login-foot">Gestão de pessoas</span>
+    </div>
+    <div class="login-panel"><form id="login-form" class="login-card">
+      <span class="pill">Acesso interno</span><h2>Bem-vindo ao HSG Ponto</h2><p>Entre com seu usuário para continuar.</p>
+      <label for="login-username">Usuário</label><input id="login-username" name="username" autocomplete="username" maxlength="100" required>
+      <label for="login-password">Senha</label><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+      <p id="login-error" class="form-error" role="alert" hidden></p><button type="submit" class="primary wide">Entrar no sistema</button>
+      <p class="login-help">Para solicitar acesso ou recuperar a senha, procure o administrador do sistema.</p>
+    </form></div>
+  </section>
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand hospital-brand"><img class="hospital-logo" src="{{ url_for('static',filename='hospital-logo-white.png') }}" alt="Hospital San Gennaro"><span class="brand-product">HSG Ponto</span></div>
+      <p class="nav-caption">GESTÃO DE PESSOAS</p>
+      <nav aria-label="Menu principal">
+        <button data-view="overview" class="nav-item active"><span class="nav-icon" aria-hidden="true">▦</span>Visão geral</button>
+        <button data-view="records" class="nav-item"><span class="nav-icon" aria-hidden="true">▤</span>Justificativas</button>
+        <button data-view="review" class="nav-item"><span class="nav-icon" aria-hidden="true">✓</span>Conferência<span id="review-badge" class="nav-badge"></span></button>
+        <button data-view="users" id="users-nav" class="nav-item" hidden><span class="nav-icon" aria-hidden="true">♙</span>Usuários</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="connection-dot"></span> Rede interna HSG<p>Hospital San Gennaro</p></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div><strong>Gestão de pessoas</strong><span class="topbar-divider">/</span><span>Controle de ponto</span></div><div class="account"><span id="user-avatar" class="avatar"></span><span id="user-label"></span><button id="password-open" class="text-button">Alterar senha</button><button id="logout" class="text-button">Sair</button></div></header>
+      <main id="main">
+        <div class="page-title"><div><p class="eyebrow">CONTROLE DE PONTO</p><h1 id="page-heading">Visão geral</h1><p id="page-subtitle">Acompanhe as justificativas e as conferências da equipe.</p></div><div class="page-actions"><button id="new-record" class="primary"><span aria-hidden="true">＋</span> Nova justificativa</button><button id="new-user" class="primary" hidden>Novo usuário</button></div></div>
+        <section id="filter-panel" class="filters" aria-label="Filtros das justificativas">
+          <div class="search-field"><label for="filter-query">Buscar</label><input id="filter-query" type="search" placeholder="Colaborador, responsável ou observação" maxlength="300"></div>
+          <div><label for="filter-sector">Setor</label><select id="filter-sector"><option value="">Todos os setores</option></select></div>
+          <div><label for="filter-reason">Motivo</label><select id="filter-reason"><option value="">Todos os motivos</option></select></div>
+          <div><label for="filter-from">De</label><input id="filter-from" type="date"></div><div><label for="filter-to">Até</label><input id="filter-to" type="date"></div>
+          <div id="status-filter"><label for="filter-status">Situação</label><select id="filter-status"><option value="">Ativos</option><option value="pending">Aguardando conferência</option><option value="registered">Registrado</option><option value="reviewed">Conferido</option><option value="review">Conferir</option><option value="cancelled">Cancelado</option><option value="all">Todas</option></select></div>
+          <button id="clear-filters" class="text-button clear-filter">Limpar filtros</button>
+        </section>
+        <section id="overview-view">
+          <div class="metrics"><article><span>Total de justificativas</span><strong id="metric-total">—</strong><small>Nos filtros selecionados</small></article><article class="metric-review"><span>Aguardando conferência</span><strong id="metric-review">—</strong><button id="review-shortcut" class="text-button">Abrir conferência</button></article><article><span>Colaboradores identificados</span><strong id="metric-employees">—</strong><small>Com justificativas registradas</small></article><article><span>Setores com registros</span><strong id="metric-sectors">—</strong><small>Nos filtros selecionados</small></article></div>
+          <div class="charts"><article class="panel"><div class="section-heading"><div><h2>Justificativas por setor</h2><p>Selecione um setor para consultar os registros.</p></div></div><div id="sector-chart" class="bar-chart"></div></article><article class="panel"><div class="section-heading"><div><h2>Motivos registrados</h2><p>Um registro pode ter mais de um motivo.</p></div></div><div id="reason-chart" class="reason-chart"></div></article></div>
+          <article class="panel monthly-panel"><div class="section-heading"><div><h2>Registros por mês</h2><p>Conforme as datas preenchidas nas justificativas.</p></div></div><div id="month-chart" class="month-chart"></div></article>
+        </section>
+        <section id="records-view" class="panel record-panel" hidden><div class="section-heading"><div><h2 id="table-heading">Justificativas</h2><p id="table-count" aria-live="polite"></p></div><div class="table-actions"><button id="refresh-records" class="secondary">Atualizar</button><button id="export-records" class="secondary">Exportar para Excel</button><button id="print-records" class="secondary">Imprimir relatório</button></div></div><div class="table-scroll"><table><thead><tr><th aria-sort="descending" title="Data da ocorrência: mais recente primeiro">Data ↓</th><th>Colaborador</th><th>Setor</th><th>Motivo</th><th>Responsável</th><th>Situação</th><th><span class="sr-only">Ação</span></th></tr></thead><tbody id="records-body"></tbody></table></div><div id="record-empty" class="empty-state" hidden><strong>Nenhuma justificativa encontrada</strong><p>Altere os filtros ou cadastre uma nova justificativa.</p></div><div class="pagination"><label>Por página <select id="page-size"><option>25</option><option>50</option><option>100</option></select></label><span id="page-label"></span><div><button id="previous-page" class="secondary">Anterior</button><button id="next-page" class="secondary">Próxima</button></div></div></section>
+        <section id="users-view" class="panel" hidden><div class="section-heading"><div><h2>Acessos ao sistema</h2><p>Administrador gerencia acessos e confere justificativas. Cada setor consulta seus registros e cadastra novas justificativas. Alterações após o cadastro são feitas pelo administrador.</p></div></div><div class="table-scroll"><table><thead><tr><th>Nome</th><th>Usuário</th><th>Perfil / setor</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="users-body"></tbody></table></div></section>
+      </main><footer class="footer">HSG Ponto <span>Justificativas de ponto e acompanhamento da equipe</span></footer>
+    </div>
+  </div>
+  <dialog id="record-dialog" class="record-dialog"><form id="record-form">
+    <div class="dialog-header"><div><p class="eyebrow" id="record-kicker">JUSTIFICATIVA DE PONTO</p><h2 id="record-title">Nova justificativa</h2></div><button type="button" class="close-button" data-close="record-dialog" aria-label="Fechar justificativa">×</button></div>
+    <div class="dialog-body"><div id="record-flags" class="review-notice" hidden></div><div class="form-grid">
+      <div><label for="record-date">Data da ocorrência</label><input id="record-date" type="date"><small id="record-date-hint" hidden></small></div><div><label for="record-sector">Setor <span class="required">*</span></label><select id="record-sector" required><option value="">Selecione o setor</option></select></div>
+      <div class="full"><label for="record-employee">Colaborador</label><input id="record-employee" list="employee-options" maxlength="300" autocomplete="off"><datalist id="employee-options"></datalist></div>
+      <fieldset class="full"><legend>Motivo da justificativa</legend><div id="record-reasons" class="reason-options"></div></fieldset>
+      <div class="full"><label for="record-observation">Observação <span class="required">*</span></label><textarea id="record-observation" rows="3" maxlength="10000" required placeholder="Descreva a ocorrência e as informações necessárias."></textarea><small id="observation-hint">Preenchimento obrigatório.</small></div>
+      <div class="full"><label for="record-supervisor">Supervisor responsável</label><input id="record-supervisor" list="supervisor-options" maxlength="300" autocomplete="off"><datalist id="supervisor-options"></datalist></div>
+      <div><label for="record-status">Situação</label><select id="record-status"><option value="registered">Registrado</option><option value="reviewed">Conferido</option><option value="review">Aguardando conferência</option></select></div><div><p class="field-note">Para concluir o registro, preencha a data, o colaborador, o responsável e o motivo.</p></div>
+      <p id="record-permission-hint" class="field-note full" hidden></p>
+      <div id="review-note-field" class="full"><label for="record-review-note">Nota de conferência (opcional)</label><textarea id="record-review-note" rows="2" maxlength="2000" placeholder="Informe o que foi conferido ou corrigido."></textarea></div>
+    </div><div id="record-source"></div><div id="record-history"></div><p id="record-error" class="form-error" role="alert" hidden></p></div>
+    <div class="dialog-footer"><button type="button" id="cancel-record" class="danger-text" hidden>Cancelar registro</button><span class="spacer"></span><button type="button" class="secondary" data-close="record-dialog">Fechar</button><button type="submit" id="save-record" class="primary">Salvar justificativa</button></div>
+  </form></dialog>
+  <dialog id="cancel-dialog" class="small-dialog"><form id="cancel-form"><div class="dialog-header"><h2>Cancelar justificativa</h2><button type="button" class="close-button" data-close="cancel-dialog" aria-label="Fechar">×</button></div><div class="dialog-body"><p>O registro continuará no histórico com a situação Cancelado.</p><label for="cancel-note">Motivo do cancelamento</label><textarea id="cancel-note" required maxlength="1000" rows="3"></textarea><p id="cancel-error" role="alert" class="form-error" hidden></p></div><div class="dialog-footer"><button type="button" class="secondary" data-close="cancel-dialog">Voltar</button><button type="submit" class="danger">Confirmar cancelamento</button></div></form></dialog>
+  <dialog id="password-dialog" class="small-dialog"><form id="password-form"><div class="dialog-header"><h2>Alterar senha</h2><button id="password-close" type="button" class="close-button" data-close="password-dialog" aria-label="Fechar">×</button></div><div class="dialog-body"><p id="password-intro">Use de 12 a 128 caracteres na nova senha.</p><label for="current-password">Senha atual</label><input id="current-password" type="password" autocomplete="current-password" maxlength="256" required><label for="new-password">Nova senha</label><input id="new-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><label for="confirm-password">Confirme a nova senha</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><p id="password-error" class="form-error" role="alert" hidden></p></div><div class="dialog-footer"><button type="submit" class="primary">Salvar nova senha</button></div></form></dialog>
+  <dialog id="user-dialog" class="small-dialog"><form id="user-form"><div class="dialog-header"><h2 id="user-dialog-title">Novo usuário</h2><button type="button" class="close-button" data-close="user-dialog" aria-label="Fechar">×</button></div><div class="dialog-body"><label for="user-name">Nome</label><input id="user-name" maxlength="150" required><label for="user-username">Usuário</label><input id="user-username" maxlength="100" pattern="[\p{L}\p{N}._\-]+" required><label for="user-role">Perfil / setor</label><select id="user-role" required><option value="">Selecione o perfil ou setor</option><option value="admin">Administrador</option><option value="reader">Leitor — todos os setores</option></select><label for="user-password">Senha inicial ou nova senha</label><input id="user-password" type="password" autocomplete="new-password" minlength="12" maxlength="128"><small id="user-password-hint">De 12 a 128 caracteres.</small><label class="checkbox-label"><input id="user-active" type="checkbox" checked> Acesso ativo</label><p id="user-error" class="form-error" role="alert" hidden></p></div><div class="dialog-footer"><button type="button" class="secondary" data-close="user-dialog">Fechar</button><button type="submit" class="primary">Salvar acesso</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div><div id="print-area" hidden></div>
+</body></html>
