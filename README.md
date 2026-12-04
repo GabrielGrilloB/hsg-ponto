@@ -9,6 +9,8 @@ Esta publicação contém código e exemplos de configuração. Dados de colabor
 - [Manual do usuário](docs/MANUAL_USUARIO.md): acesso, cadastro pelo setor, consulta, relatórios e senha.
 - [Manual do administrador](docs/MANUAL_ADMINISTRADOR.md): gestão de contas, conferência, correções, cancelamento e acompanhamento.
 
+- Guias ilustrados em PDF: [Usuário](docs/manuais/Manual-Usuario-Ilustrado.pdf) e [Administrador](docs/manuais/Manual-Administrador-Ilustrado.pdf), com telas e marcações numeradas.
+
 ## Funcionalidades
 
 - Justificativas com data, setor, colaborador, responsável, observação e múltiplos motivos.

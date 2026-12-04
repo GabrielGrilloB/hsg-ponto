@@ -1,6 +1,11 @@
 # HSG Ponto — Manual do administrador
 
 Versão de 04/12/2026. Destinado à administração dos acessos e das justificativas pela interface do sistema.
+<!-- visual-guide: intro -->
+**[Baixar o guia visual em PDF](manuais/Manual-Administrador-Ilustrado.pdf)**
+
+As imagens usam dados fictícios. Siga os números nas telas e as legendas correspondentes; clique na imagem para ampliar.
+<!-- /visual-guide -->
 
 ## 1. Acesso e responsabilidades
 
@@ -21,7 +26,19 @@ O uso geral de filtros, relatórios, acesso e troca da própria senha está no [
 
 ## 2. Criar e ajustar acessos
 
+<!-- visual-guide: ## 2. Criar e ajustar acessos -->
+
+![Guia visual: Administrar os acessos](imagens/manual/07-acessos.png)
+
+<!-- /visual-guide -->
+
 ### Criar uma conta
+
+<!-- visual-guide: ### Criar uma conta -->
+
+![Guia visual: Criar um usuário](imagens/manual/08-novo-usuario.png)
+
+<!-- /visual-guide -->
 
 1. Abra **Usuários** e clique em **Novo usuário**.
 2. Preencha **Nome** e **Usuário**. O login aceita letras, números, ponto, hífen e sublinhado, sem espaços.
@@ -34,6 +51,12 @@ Escolher um setor cria um editor restrito àquele setor. O perfil **Leitor — t
 Se o setor necessário não aparecer, solicite sua inclusão à TI. A tela de usuários seleciona setores já cadastrados.
 
 ### Alterar perfil, setor ou situação
+
+<!-- visual-guide: ### Alterar perfil, setor ou situação -->
+
+![Guia visual: Alterar perfil, senha ou situação](imagens/manual/09-editar-acesso.png)
+
+<!-- /visual-guide -->
 
 1. Em **Usuários**, encontre a conta e clique em **Editar acesso**.
 2. Ajuste **Perfil / setor** e **Acesso ativo**, conforme necessário.
@@ -52,6 +75,16 @@ Se o setor necessário não aparecer, solicite sua inclusão à TI. A tela de us
 Não é necessário conhecer a senha anterior. A redefinição encerra as sessões da conta e limpa seu bloqueio por tentativas; um eventual bloqueio por IP pode continuar até o prazo de quinze minutos.
 
 ## 3. Conferir justificativas
+
+<!-- visual-guide: ## 3. Conferir justificativas -->
+
+![Guia visual: Localizar pendências de conferência](imagens/manual/10-fila.png)
+
+![Guia visual: Revisar os dados da justificativa](imagens/manual/11-conferir.png)
+
+![Guia visual: Concluir ou manter pendente](imagens/manual/12-concluir.png)
+
+<!-- /visual-guide -->
 
 1. Abra **Conferência**. A fila inclui as situações **Registrado** e **Conferir**; **Registrado** ainda aguarda análise administrativa.
 2. Aplique os filtros desejados e clique em **Conferir** na linha do registro.
@@ -82,6 +115,12 @@ Se o sistema avisar que outra pessoa alterou o registro, reabra a justificativa 
 
 ## 5. Cancelar um registro
 
+<!-- visual-guide: ## 5. Cancelar um registro -->
+
+![Guia visual: Cancelar com justificativa](imagens/manual/13-cancelar.png)
+
+<!-- /visual-guide -->
+
 1. Abra a justificativa correta e clique em **Cancelar registro**.
 2. Preencha o **Motivo do cancelamento**, obrigatório.
 3. Confira o número e os dados da ocorrência e clique em **Confirmar cancelamento**.
@@ -91,6 +130,12 @@ O registro permanece no histórico como **Cancelado** e sai das consultas de ati
 Registros cancelados ficam somente para leitura, inclusive para administradores. A interface não oferece reativação. Se for necessário um novo lançamento, confira os dados e registre uma nova justificativa com referência ao cancelamento na observação, conforme o procedimento interno.
 
 ## 6. Consultar origem, histórico e relatórios
+
+<!-- visual-guide: ## 6. Consultar origem, histórico e relatórios -->
+
+![Guia visual: Exportar, imprimir e atualizar](imagens/manual/03-relatorios.png)
+
+<!-- /visual-guide -->
 
 - **Origem na planilha:** mostra arquivo, aba, linha e valores originais, somente em registros importados que possuam essa referência.
 - **Histórico de alterações:** apresenta ações registradas, responsável e data/hora, com mudanças de campos quando disponíveis.
@@ -102,6 +147,12 @@ Confira busca, setor, motivo, período e situação antes de gerar um relatório
 O histórico apresentado no detalhe é o das justificativas. A interface não possui uma tela geral de auditoria de login e segurança; solicite essa consulta à TI quando necessário.
 
 ## 7. Senha, sessão e encerramento
+
+<!-- visual-guide: ## 7. Senha, sessão e encerramento -->
+
+![Guia visual: Alterar a própria senha](imagens/manual/06-senha.png)
+
+<!-- /visual-guide -->
 
 Para trocar sua senha, use **Alterar senha**, informe a atual e confirme uma nova senha de 12 a 128 caracteres. A troca encerra outras sessões da conta e mantém a sessão atual.
 

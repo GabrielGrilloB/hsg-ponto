@@ -1,8 +1,19 @@
 # HSG Ponto — Manual do usuário
 
 Versão de 04/12/2026. Destinado aos usuários dos setores e ao perfil de leitura.
+<!-- visual-guide: intro -->
+**[Baixar o guia visual em PDF](manuais/Manual-Usuario-Ilustrado.pdf)**
+
+As imagens usam dados fictícios. Siga os números nas telas e as legendas correspondentes; clique na imagem para ampliar.
+<!-- /visual-guide -->
 
 ## 1. Entrar e identificar seu acesso
+
+<!-- visual-guide: ## 1. Entrar e identificar seu acesso -->
+
+![Guia visual: Entrar no sistema](imagens/manual/01-login.png)
+
+<!-- /visual-guide -->
 
 1. Conecte o computador à rede interna e abra o endereço HTTPS informado pela TI.
 2. Preencha **Usuário** e **Senha** e clique em **Entrar no sistema**.
@@ -27,6 +38,14 @@ Ao reabrir ou recarregar a página, entre novamente. A sessão encerra após **3
 
 ## 3. Cadastrar uma justificativa
 
+<!-- visual-guide: ## 3. Cadastrar uma justificativa -->
+
+![Guia visual: Cadastrar: dados e motivo](imagens/manual/04-novo-dados.png)
+
+![Guia visual: Cadastrar: revisar e salvar](imagens/manual/05-novo-salvar.png)
+
+<!-- /visual-guide -->
+
 Disponível para o editor do setor.
 
 1. Clique em **Nova justificativa**.
@@ -42,6 +61,12 @@ O novo registro fica como **Registrado**, aguardando conferência administrativa
 Exemplo fictício de observação: “Banco de horas referente à saída antecipada autorizada pelo responsável.” Use os dados reais da ocorrência, sem copiar o exemplo automaticamente.
 
 ## 4. Localizar e abrir registros
+
+<!-- visual-guide: ## 4. Localizar e abrir registros -->
+
+![Guia visual: Encontrar e consultar justificativas](imagens/manual/02-consulta.png)
+
+<!-- /visual-guide -->
 
 1. Entre em **Justificativas**.
 2. Use **Buscar** para pesquisar por colaborador, responsável ou observação.
@@ -68,6 +93,12 @@ Para buscar informações mais recentes, clique em **Atualizar**. Se a lista fic
 
 ## 6. Exportar e imprimir
 
+<!-- visual-guide: ## 6. Exportar e imprimir -->
+
+![Guia visual: Exportar, imprimir e atualizar](imagens/manual/03-relatorios.png)
+
+<!-- /visual-guide -->
+
 1. Aplique os filtros desejados em **Justificativas** ou **Conferência**.
 2. Clique em **Exportar para Excel** para baixar `justificativas-hsg.csv`, um arquivo que pode ser aberto no Excel.
 3. Para imprimir, clique em **Imprimir relatório** e escolha a impressora ou a opção de salvar em PDF, quando disponível no navegador.
@@ -75,6 +106,12 @@ Para buscar informações mais recentes, clique em **Atualizar**. Se a lista fic
 A exportação e a impressão consideram todos os resultados dos filtros, inclusive outras páginas, respeitando o acesso da conta. Confira o período e o setor antes de compartilhar. Se o Excel abrir os dados em uma única coluna, importe o CSV usando **ponto e vírgula** como separador e **UTF-8** como codificação.
 
 ## 7. Alterar a própria senha
+
+<!-- visual-guide: ## 7. Alterar a própria senha -->
+
+![Guia visual: Alterar a própria senha](imagens/manual/06-senha.png)
+
+<!-- /visual-guide -->
 
 1. Clique em **Alterar senha**, no topo da tela.
 2. Informe a **Senha atual**.
